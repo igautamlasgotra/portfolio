@@ -26,3 +26,7 @@ desktop.ini
 *.log
 .env
 .env.*
+
+# Build output
+dist/
+.playwright-mcp/

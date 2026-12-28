@@ -2,61 +2,60 @@
 
 > Full stack developer with Flutter as the primary stack — Node.js & Firebase behind it, and Next.js & React on the web.
 
-A premium, Apple-inspired developer portfolio built as a single static page. Glassmorphism UI, brand-logo tech grid, custom cursor, and scroll-triggered motion — engineered to lead with full stack range, Flutter first.
+My portfolio, set inside a live 3D Kyoto temple at night. The camera moves through the scene as you scroll from section to section.
 
 **Live:** [igautamlasgotra.dev](https://igautamlasgotra.dev)
 
 ## Tech Stack
 
-Pure **HTML5 + CSS3 + Vanilla JavaScript** — zero dependencies, zero frameworks, no build step. All icons are inlined SVGs, so nothing is fetched from an icon CDN or font. Typography is **Inter** (free/open) with a native system-font fallback stack — no licensed Apple fonts.
+- **React 19 + Vite**
+- **Three.js** WebGL scene, with a static fallback when WebGL is unavailable
+- **Web Audio API** for the optional night ambience (no audio files)
+- **Onest** and **Noto Sans JP** typefaces, self-hosted
 
-## Features
+## Sections
 
-- **Glassmorphism UI** — frosted navbar, cards, and full-screen overlay menu via `backdrop-filter`, with hairline borders and a graceful `@supports` fallback where blur is unsupported.
-- **Apple-style typography** — Inter with tight tracking and heavy headings against regular-weight, generously-led body text.
-- **Hero type-in** — the lead tagline types itself in on load (no flash of static text), then a dimmer supporting line fades in; both appear instantly under reduced motion.
-- **Brand-logo tech grid** — a **Mobile** group leads (Flutter as a prominent anchor tile), followed by Languages / Web / Databases & Backend / AI & Integrations / Developer Tools. Logos sit neutral and animate to their brand colour on hover; the primary stack (Flutter, Google Play, Dart, Firebase, Android Studio) is marked with an accent dot.
-- **Flagship project tile** — LEAD Sangam (Flutter + Firebase + Cloud Functions) leads as the visual hero with its real app logo; project cards link out to live sites and, where public, GitHub repos.
-- **Custom glowing cursor** — dual-ring magnetic cursor, enabled on any device with a real pointer (`any-pointer: fine`, so it works on touchscreen laptops too) and disabled on pure-touch devices.
-- **Scroll-triggered reveals**, **3D tilt cards**, **hero parallax**, and **animated stat counters**.
-- **Apple-style mobile menu** — glass icon button animating three lines → X, with a staggered overlay.
-- **Fully responsive & accessible** — audited at phone widths with ≈44px tap targets; the Experience/Education timeline drops its rail for clean full-width stacked cards on mobile; heavy effects are reduced on touch devices and `prefers-reduced-motion` is fully respected.
+- **Hero** — positioning and quick links
+- **About** — background, stats and resume
+- **Internship Work** — LEAD Sangam (LEAD) and [Market Bell](https://play.google.com/store/apps/details?id=com.billionit.market_bell), live on Google Play (Yenew Technologies)
+- **Personal Projects** — Shramik (Flutter app) and FoundIt (full-stack web app)
+- **Craft & Toolkit** — the stack I build with
+- **Experience** — LEAD, Yenew Technologies and IIT Jammu internships
+- **Education & Certification** — SMVDU B.Tech, ServiceNow micro-certification
+- **Contact** — email or WhatsApp
+
+## Local Development
+
+```bash
+npm install
+npm run dev      # dev server
+npm run build    # production build in dist/
+npm run preview  # serve the production build
+```
 
 ## Project Structure
 
 ```
-Portfolio/
-├── index.html          # Single-page site (all sections)
-├── style.css           # All styles, design tokens, responsive + reduced-motion
-├── script.js           # Interactions (capability-gated, zero-dep)
-├── Resume_Gautam.pdf    # Resume
-└── assets/
-    ├── profile.png         # Profile photo
-    ├── lead.png            # LEAD Sangam logo
-    ├── shramik_mark.svg    # Shramik app brand mark
-    ├── foundit.png         # FoundIt logo
-    └── favicon-*.png       # Favicon suite
+├── index.html
+├── public/
+│   ├── Resume_Gautam.pdf
+│   ├── assets/          # photo, logos, favicons
+│   ├── work/            # project previews
+│   └── scene/           # three.js, fonts, foreground cut-outs
+└── src/
+    ├── content.js       # all copy, projects, skills and experience
+    ├── components/
+    ├── scene/           # WebGL engine and its stylesheet
+    ├── ambience.js
+    └── site.css
 ```
+
+To update the site's content, edit `src/content.js`.
 
 ## Deployment
 
-Git-based continuous deployment on **Vercel**:
+Every push to `main` triggers a Vercel build and deploys to igautamlasgotra.dev.
 
-```
-Local → push to main → Vercel build → live on igautamlasgotra.dev
-```
+## Credits
 
-Every push to `main` triggers an automatic build and deploy. The custom `.dev` domain is managed by Vercel with automatic, zero-config HTTPS.
-
-## Sections
-
-- **Hero** — full stack developer positioning with particle/parallax background
-- **About** — Flutter-first full stack narrative, profile, and animated stats
-- **Skills** — brand-logo toolkit spanning Flutter, Firebase, Next.js, React, TypeScript, Node.js, Gemini API and more, with the primary stack accent-marked
-- **Projects** — LEAD Sangam (flagship full-stack platform), Shramik (Flutter app) and [FoundIt](https://foundit-phi.vercel.app/) (React, Node.js, Express & MongoDB web app with Gemini matching)
-- **Experience, Education & Certification** — LEAD, Yenew Technologies & IIT Jammu internships, SMVDU B.Tech, ServiceNow micro-certification
-- **Contact** — GitHub, LinkedIn, WhatsApp, email, and resume download
-
----
-
-*Designed & built by Gautam Lasgotra — coded from scratch, no frameworks, no templates.*
+The 3D scene is adapted from **Kage** by Meng To / [ThreeUI Community](https://github.com/MengTo/threeui), MIT License. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

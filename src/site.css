@@ -1,0 +1,43 @@
+/* Site-specific additions on top of the scene stylesheet */
+.card-fr:focus-visible, .kage-proj-tile:focus-visible { outline: 2px solid var(--vermilion); outline-offset: 4px; }
+.kage-proj-tile { cursor: pointer; }
+.learn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.learn-grid .ach-kage-card { cursor: default; }
+.learn-thumb {
+  display: grid; place-items: center; height: clamp(120px, 13vw, 190px);
+  font-size: clamp(44px, 5vw, 78px); letter-spacing: .16em; color: rgba(223, 231, 224, .7);
+  background: radial-gradient(circle at 50% 60%, rgba(224, 35, 28, .32), transparent 58%), var(--ink-2);
+  border-bottom: 1px solid var(--line-soft);
+}
+.learn-place { font-size: 13px; color: var(--bone-dim); }
+.learn-grid .ach-kage-body p { -webkit-line-clamp: unset; }
+.exp-yr { white-space: nowrap; letter-spacing: .1em; }
+.exp-row { grid-template-columns: 130px minmax(0, .9fr) minmax(0, 1.35fr); }
+.exp-role span { line-height: 1.6; }
+.detail-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.detail-links .kage-nav-cta { display: inline-block; padding: 12px 20px; }
+.about-status { color: var(--bone) !important; }
+@media (max-width: 820px) { .exp-row { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .learn-grid { grid-template-columns: 1fr; } }
+
+/* keep the preview window clear of the last letter of the wordmark */
+@media (min-width: 821px) { body[data-layout-hero="b"] .peek { width: clamp(130px, 11.5vw, 190px); } }
+.sec-head .jp { white-space: nowrap; }
+.peek-cap b, .peek-cap i { white-space: nowrap; }
+body[data-layout-hero="b"] .peek-cap b.jp { font-size: 18px; letter-spacing: .08em; }
+.card-meta { flex-wrap: wrap; gap: 2px 18px; }
+.card-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.card-links a { padding: 8px 0; margin-top: -8px; color: var(--bone); transition: color .3s; }
+.card-links a:hover { color: var(--vermilion); }
+.works-note { max-width: 60ch; margin: 0 0 24px; }
+/* two rows of two, the wide window holding the screenshot */
+@media (min-width: 821px) {
+  body[data-layout-gallery="b"] .cards.pair { grid-template-columns: 1fr 1.35fr; grid-template-rows: auto; }
+  body[data-layout-gallery="b"] .cards.pair .card { grid-row: auto; }
+  body[data-layout-gallery="b"] .cards.pair .card .card-fr { flex: 0 0 auto; height: clamp(300px, 52vh, 520px); min-height: 0; }
+}
+@media (max-width: 820px) {
+  body[data-layout-gallery="b"] .cards.pair .card .card-fr { height: auto; aspect-ratio: 16 / 11; }
+  .card-links { flex-basis: 100%; }
+  .card-links a { margin-top: 0; padding: 10px 0; }
+}
